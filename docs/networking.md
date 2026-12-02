@@ -11,7 +11,11 @@ Esta topología presenta varias limitaciones críticas para alojar servicios aut
 * **Escalabilidad reducida:** Al no contar con conmutación gestionable ni separación lógica de tráfico, añadir servidores o servicios expuestos suponía un riesgo directo para los equipos principales de la red doméstica.
 
 <div align="center">
-    <img src="/assets/diagrams/DiagramaRedAntes.png" alt="Estado inicial de la red doméstica" width="650" />
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="/assets/diagrams/DiagramaRedAntes_dark.png">
+    <source media="(prefers-color-scheme: light)" srcset="/assets/diagrams/DiagramaRedAntes_light.png">
+    <img alt="Arquitectura objetivo segmentada por VLANs" src="/assets/diagrams/DiagramaRedAntes.png" width="650">
+  </picture>
 </div>
 
 ---
