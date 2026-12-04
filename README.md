@@ -4,9 +4,12 @@
 
 Durante mi etapa de formación en ciberseguridad, detecté la necesidad de consolidar y profundizar en los fundamentos de **redes y sistemas** antes de seguir avanzando. Con el objetivo de demostrar experiencia práctica y un entendimiento real de la infraestructura, decidí diseñar y construir este homelab desde cero.
 
-A falta de presupuesto para adquirir servidores comerciales, opté por aprovechar la impresora 3D que tenía en casa y reutilizar componentes de hardware (placas base de equipos Lenovo V530s y una fuente de alimentación ATX de 500W). Me topé con el proyecto de [kellerlabs/homeracker](https://github.com/kellerlabs/homeracker) y lo he utilizado, he adaptado y he diseñado en [OnShape ](https://www.onshape.com/en/) mis propias soluciones en función de mis necesidades.
+A falta de presupuesto para conseguir servidores comerciales, elegí aprovechar la impresora 3D que tenía en casa y reutilizar componentes de hardware (placas base de equipos Lenovo V530s y una fuente de alimentación ATX de 500W). Me topé con el proyecto de [kellerlabs/homeracker](https://github.com/kellerlabs/homeracker) y lo he utilizado, he adaptado y he diseñado en [OnShape ](https://www.onshape.com/en/) mis propias soluciones en función de mis necesidades.
 
-Este repositorio documenta todo el proceso. Al igual que el árbol mitológico que le da nombre, el núcleo de red de este homelab actúa como **Yggdrasil**: el eje central encargado de interconectar todos los nodos y dispositivos del sistema.
+Este repositorio documenta todo el proceso. 
+
+Al igual que el árbol mitológico que le da nombre, el núcleo de red de este homelab actúa como **Yggdrasil**: el eje central encargado de interconectar todos los nodos y dispositivos del s
+istema.
 
 ---
 
