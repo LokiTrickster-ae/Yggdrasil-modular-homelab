@@ -80,13 +80,13 @@ El diseño de seguridad que estoy implementando se rige bajo el principio de **m
 * **Servicios esenciales de red:** Reglas de entrada (*Input*) acotadas hacia el router para resolución DNS (`TCP/UDP 53`) y asignación dinámica de direcciones DHCP (`UDP 67-68`) según el perfil de aislamiento de cada subred.
 
 ---
+---
 
 ## 🔐 6. Acceso Remoto Seguro (VPN WireGuard)
 
-Para administrar el homelab y acceder a los servicios internos desde el exterior sin exponer puertos de gestión ni interfaces web directamente a internet, implementé un servidor **WireGuard** directamente en el router **GL.iNet Beryl AX** (el cual recibe el tráfico redirigido desde la DMZ del HGU de Movistar).
+Para administrar el homelab y acceder a los servicios internos desde el exterior sin exponer puertos de gestión ni interfaces web directamente a internet, implementé un servidor **WireGuard** en el router **GL.iNet Beryl AX** (recibiendo el tráfico redirigido desde la DMZ del HGU de Movistar).
 
-* **Cifrado en redes no confiables:** Utilizo este túnel para cifrar de extremo a extremo todo mi tráfico cuando me conecto desde redes Wi-Fi públicas o de clientes, evitando la inspección de paquetes en la red local ajena.
-* **Acceso granular por perfil de cliente (`AllowedIPs`):**
-  * **Modo *Split-Tunnel* (Acceso a infraestructura):** Enrutamiento exclusivo hacia las subredes internas (`192.168.10.0/24` y `192.168.20.0/24`) para gestionar Proxmox, Pi-hole y los nodos por SSH sin sobrecargar el enlace doméstico con mi navegación general.
-  * **Modo *Full-Tunnel* (`0.0.0.0/0`):** Enrutamiento completo de todo el tráfico a través de la IP pública de mi hogar cuando necesito navegar con total privacidad y filtrado DNS de Pi-hole fuera de casa.
-* **Rendimiento y eficiencia:** Elegí **WireGuard** frente a OpenVPN por su integración nativa en el kernel de Linux, su baja huella criptográfica y su capacidad de mantener la sesión activa de forma instantánea ante cambios de red móvil (4G/5G a Wi-Fi) en dispositivos portátiles.
+* **Topología *Full-Tunnel* (`0.0.0.0/0`) sobre zona `TRUST`:** Actualmente el túnel enruta el 100 % del tráfico de mis dispositivos remotos hacia la red doméstica, integrando al cliente dentro de la zona de confianza (`TRUST`, `VLAN 30`). De este modo dispongo de acceso directo tanto a los nodos de administración (`MANAGEMENT` y `LAB`) como a la salida a internet filtrada por mi propio servidor DNS (**Pi-hole**) con la IP pública de mi hogar.
+* **Cifrado en redes no confiables:** Este enfoque protege de extremo a extremo todo mi tráfico cuando opero desde redes Wi-Fi públicas o de clientes, evitando la inspección de paquetes en la red local ajena.
+* **Rendimiento y movilidad:** Elegí **WireGuard** frente a OpenVPN por su integración nativa en el kernel de Linux, su baja huella criptográfica y su capacidad para mantener la sesión activa de forma instantánea ante cambios de red móvil (4G/5G a Wi-Fi).
+* **🟡 Pendiente — Segmentación y *Split-Tunnel*:** En una próxima iteración, junto con el endurecimiento de las reglas de firewall entre zonas, tengo pendiente segregar los clientes VPN y configurar perfiles diferenciados (*Split-Tunnel* exclusivo hacia `LAB` para tareas de administración y *Full-Tunnel* para navegación segura).
