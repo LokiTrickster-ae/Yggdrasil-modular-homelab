@@ -1,40 +1,59 @@
-# 🏛️ Arquitectura del Chasis y Distribución Física
+# 🏛️ Arquitectura y Distribución — Yggdrasil Homelab
 
-Este documento detalla la distribución de los componentes dentro de la estructura modular del homelab.
+Este documento detalla la distribución física de los componentes dentro del chasis modular, el reparto de alimentación eléctrica y la integración del sistema de control térmico activo.
 
----
-
-## 🏗️ 1. Planta Superior
-
-- **Exterior (Frontal de 1U):**
-  - Alberga los tres paneles principales: el panel del switch, el panel de keystones y un panel compartido que integra la Raspberry Pi (ésta de carácter interno) y la pantalla LCD.
-  - **Trasera:** Incorpora un módulo keystone dedicado para sacar el cable Ethernet principal hacia el exterior por la parte posterior, manteniendo el frontal completamente limpio y libre de cables colgando
-  - **Cubierta Superior:** Incorpora el panel superior cerrado con un **ventilador de extracción de 120 mm** instalado para la evacuación del calor generado por el sistema. 
-  - *Estado actual:* Chasis parcialmente abierto/en pausa de cierre hermético. Aprovechando la temporada de invierno (donde la gestión térmica es menos crítica), se prioriza avanzar en las capas de software y control técnico antes de sellar definitivamente el recinto.
-- **Interior:**
-  - Aloja la fuente de alimentación ATX.
-  - _Para ver los retos de integración y el cambio de orientación de la Raspberry Pi con el SSD NVMe, consulta el [Diario de Troubleshooting](../docs/troubleshooting.md#issue-raspberry-pi)._
+*(Para consultar el plan de direccionamiento IP, las 5 VLANs y la asignación de puertos del switch Zyxel, revisa el documento de [Arquitectura y Diseño de Red](./networking.md)).*
 
 ---
 
-## 🧱 2. Planta Inferior
+## 🏗️ 1. Disposición Física del Chasis
 
-- **Interior:**
-  - Destinada exclusivamente a albergar las dos placas base de los Lenovo colocadas en **posición vertical** (presindiendo de sus carcasas originales para optimizar el espacio).
-  - _Para ver las decisiones de diseño sobre el chasis a medida, el flujo de aire contrapuesto y la solución de las tapas laterales con embudos térmicos, consulta los siguientes apartados del [Diario de Troubleshooting](../docs/troubleshooting.md#issue-chasis-inferior):_
-    - _[Diseño del chasis inferior y sujeción estructural](../docs/troubleshooting.md#issue-chasis-inferior)_
-    - _[Rediseño y reimpresión de las tapas laterales con embudos térmicos](../docs/troubleshooting.md#issue-tapas-laterales)_
+La estructura modular impresa en 3D se divide en dos plantas independientes para separar la distribución de red y potencia de los nodos de cómputo:
+
+* **Planta Superior (Exterior — Frontal 3U):**
+  * Alberga tres módulos frontales: el panel del switch gestionable Zyxel, el panel de conexiones con keystones y un panel compartido que integra la pantalla LCD y el alojamiento interno de la Raspberry Pi 4.
+  * Cubierta superior ventilada con un ventilador de extracción de 120 mm para evacuar el calor ascendente del conjunto.
+* **Planta Superior (Interior):**
+  * Aloja la fuente de alimentación ATX de 500W, el cableado principal de potencia y la Raspberry Pi Pico encargada de la gestión térmica.
+  * *Para ver cómo resolví la integración interna del SSD NVMe rotando la Raspberry Pi 4, consulta el [Issue #01](./troubleshooting.md). en el Diario de Troubleshooting*
+* **Planta Inferior (Interior):**
+  * Destinada exclusivamente a alojar las dos placas base **Lenovo V530s** en **disposición vertical y contrapuesta** (con los disipadores orientados hacia el exterior), prescindiendo de sus carcasas originales de fábrica para reducir volumen.
+  * *Para ver las decisiones estructurales del soporte y el diseño de las tapas con embudos de extracción, consulta el [Issue #02](./troubleshooting.md#issue-chasis-inferior) y el [Issue #04](./troubleshooting.md) del Diario de Troubleshooting.*
 
 ---
 
-## ⚡ 3. Distribución Eléctrica y Raíles
+## ⚡ 2. Distribución Eléctrica y Raíles
 
-La fuente ATX suministra energía adaptada a las necesidades específicas de cada componente mediante una organización estructurada del cableado:
+Toda la infraestructura se alimenta de forma centralizada desde una **fuente ATX de 500W** reutilizada, eliminando adaptadores de corriente externos y repartiendo la carga por raíles:
 
-- **Línea de +12V:**
-  - Alimentación principal para las placas base de los Lenovo ubicadas en la planta inferior (utilizando bifurcadores comerciales para duplicar los conectores de alimentación de forma segura)
-  - Suministro de +12V para los ventiladores PWM del sistema, tomados desde una rama auxiliar mediante un **adaptador Molex de 4 pines a SATA modificado** (de este modo se evita intervenir en los ramales principales de las placas Lenovo).
-- **Línea de +5V:**
-  - Destinada a alimentar de forma estable la Raspberry Pi 4 y el switch Zyxel, evitando la necesidad de adaptadores de corriente externos adicionales.
-  - Alimentación autónoma de la **Raspberry Pi Pico** (pin `VBUS`) extraída desde el hilo de +5V del mismo arnés Molex-SATA modificado, compartiendo masa común (`GND`) con los ventiladores para garantizar la referencia de la señal PWM.
-  _Para ver el detalle de la modificación del arnés Molex-SATA, el encadenado de alimentación de los ventiladores y las decisiones electrónicas del bus 1-Wire, consulta el [Issue #10 en el Diario de Troubleshooting](../docs/troubleshooting.md#issue-molex-sata)._
+* **Encendido físico:** Integración de un pulsador (*push-button*) conectado entre el pin `PS_ON#` (cable verde) y masa (`GND`, cable negro) del conector ATX de 24 pines para arrancar la fuente de forma manual.
+* **Línea de +12V:**
+  * Suministra energía principal a las dos placas base Lenovo mediante bifurcadores comerciales en los conectores de potencia.
+  * Alimenta los ventiladores PWM de 4 pines del sistema a través de un arnés auxiliar desmontable.
+* **Línea de +5V:**
+  * Alimenta de forma estable la **Raspberry Pi 4**, el **switch Zyxel GS1200-8** y la **Raspberry Pi Pico** (a través de su pin `VSYS`).
+
+---
+
+## 🌡️ 3. Control Térmico Activo (Raspberry Pi Pico)
+
+La gestión térmica del chasis se centraliza en una **Raspberry Pi Pico** ejecutando MicroPython, alojada en el interior de la planta superior y alimentada desde el arnés auxiliar Molex-SATA.
+
+* **Bus de Sensores 1-Wire (`GPIO 19`):** Tres sondas digitales **DS18B20** conectadas en paralelo con una resistencia *pull-up* externa de 4.7 kΩ hacia `3V3`:
+  * **Sensor `004b`:** Monitoriza la temperatura interna de la fuente de alimentación ATX.
+  * **Sensor `00dd`:** Monitoriza la zona térmica del Nodo Lenovo A.
+  * **Sensor `0043`:** Monitoriza la zona térmica del Nodo Lenovo B.
+* **Canales PWM Independientes (25 kHz):**
+  * **`GPIO 10`:** Regula el ventilador silencioso de 4 pines instalado en la fuente ATX (con un suelo mínimo de seguridad del 30 %).
+  * **`GPIO 12`:** Regula la ventilación de los nodos Lenovo tomando como referencia la lectura máxima entre los sensores `00dd` y `0043`.
+
+<div align="center">
+  <img src="../assets/assembly/picoSensores.png" alt="Montaje de la Raspberry Pi Pico y sensores DS18B20 en la planta superior" width="550"><br>
+  <sub><em>Instalación de la Raspberry Pi Pico en el panel lateral de la planta superior junto al bus de sensores DS18B20.</em></sub>
+</div>
+
+> 💻 **Código fuente:** El script completo en MicroPython con las curvas térmicas y la lógica *fail-safe* está disponible en [`configs/picoTemperatura.py`](../configs/picoTemperatura.py).
+>
+> 🔧 **Detalle de montaje:** Puedes consultar la adaptación del arnés Molex-SATA y las decisiones electrónicas en el [Issue #10 del Diario de Troubleshooting](./troubleshooting.md#issue-control-termico-pico).
+
+---

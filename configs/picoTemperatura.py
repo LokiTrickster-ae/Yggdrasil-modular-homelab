@@ -115,7 +115,7 @@ class SensorBus:
 
     def scan(self):
         """Escanea el bus y asocia cada sensor conocido por su sufijo."""
-        self.roms = {}
+        self.roms = {}_thermal_control
         try:
             for rom in self.ds.scan():
                 suffix = rom_suffix(rom)
