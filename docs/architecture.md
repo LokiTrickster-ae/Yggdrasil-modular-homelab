@@ -52,7 +52,7 @@ La gestión térmica del chasis se centraliza en una **Raspberry Pi Pico** ejecu
   <sub><em>Instalación de la Raspberry Pi Pico en el panel lateral de la planta superior junto al bus de sensores DS18B20.</em></sub>
 </div>
 
-> 💻 **Código fuente:** El script completo en MicroPython con las curvas térmicas y la lógica *fail-safe* está disponible en [`configs/pico_temperatura.py`](../configs/picoTemperatura.py).
+> 💻 **Código fuente:** El script completo en MicroPython con las curvas térmicas y la lógica *fail-safe* está disponible en [`configs/pico_temperatura.py`](../config/pico_temperatura.py).
 >
 > 🔧 **Detalle de montaje:** Puedes consultar la adaptación del arnés Molex-SATA y las decisiones electrónicas en el [Issue #10 del Diario de Troubleshooting](./troubleshooting.md#issue-control-termico-pico).
 
