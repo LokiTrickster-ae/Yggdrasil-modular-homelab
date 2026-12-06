@@ -14,7 +14,7 @@ Esta topología presentaba varias limitaciones críticas para alojar servicios a
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="/assets/diagrams/DiagramaRedAntes_dark.png">
     <source media="(prefers-color-scheme: light)" srcset="/assets/diagrams/DiagramaRedAntes_light.png">
-    <img alt="Arquitectura objetivo segmentada por VLANs" src="/assets/diagrams/DiagramaRed_light.png" width="650">
+    <img alt="Arquitectura objetivo segmentada por VLANs" src="/assets/diagrams/DiagramaRedAntes.png" width="650">
   </picture>
 </div>
 
