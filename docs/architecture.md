@@ -13,7 +13,7 @@ La estructura modular impresa en 3D se divide en dos plantas independientes para
 * **Planta Superior (Exterior — Frontal 3U):**
   * Alberga tres módulos frontales: el panel del switch gestionable Zyxel, el panel de conexiones con keystones y un panel compartido que integra la pantalla LCD y el alojamiento interno de la Raspberry Pi 4.
   * Cubierta superior ventilada con un ventilador de extracción de 120 mm para evacuar el calor ascendente del conjunto.
- > 💻 **Código fuente:** El script de la pantalla LCD está disponible en [`config/yggdrasil_lcd.py`](../config/yggdrasil_lcd.py).
+ > 💻 **Código fuente:** El script de la pantalla LCD está disponible en [`config/yggdrasil-lcd.py`](../config/yggdrasil-lcd.py).
 
 * **Planta Superior (Interior):**
   * Aloja la fuente de alimentación ATX de 500W, el cableado principal de potencia y la Raspberry Pi Pico encargada de la gestión térmica.
